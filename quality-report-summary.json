@@ -1,39 +1,39 @@
 {
-  "GeneratedAt": "2026-11-28T01:41:28Z",
-  "DurationMs": 238222,
-  "InputFile": "subset.txt",
+  "GeneratedAt": "2026-11-28T20:34:01Z",
+  "DurationMs": 0,
+  "InputFile": "_l2-candidates.txt",
   "ProbeMode": "protocol-level",
-  "Total": 21,
-  "Alive": 17,
-  "Dead": 4,
+  "Total": 14,
+  "Alive": 12,
+  "Dead": 2,
   "ByProtocol": [
     {
       "Proto": "ss",
-      "Total": 11,
-      "Alive": 11,
+      "Total": 10,
+      "Alive": 10,
       "Dead": 0,
-      "MedianRtt": 913,
-      "MinRtt": 393,
-      "MaxRtt": 2112
+      "MedianRtt": 876,
+      "MinRtt": 285,
+      "MaxRtt": 911
     },
     {
       "Proto": "vless",
-      "Total": 10,
-      "Alive": 6,
-      "Dead": 4,
-      "MedianRtt": 2160,
-      "MinRtt": 1130,
-      "MaxRtt": 4548
+      "Total": 4,
+      "Alive": 2,
+      "Dead": 2,
+      "MedianRtt": 1548,
+      "MinRtt": 1493,
+      "MaxRtt": 1604
     }
   ],
   "ByVerdict": [
     {
       "Verdict": "failed_node",
-      "Count": 4
+      "Count": 2
     },
     {
       "Verdict": "passed",
-      "Count": 17
+      "Count": 12
     }
   ]
 }
