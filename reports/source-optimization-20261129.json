@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-11-29",
+  "report_type": "source_optimization_audit",
+  "publication_scope": "audit_report_only",
+  "production_subscription_changed": false,
+  "quality_policy": "quality-v1 unchanged",
+  "decision": "No newly measured candidate passed strict L3 or complete reachable admission. Existing production subscription files are therefore preserved rather than replaced by an empty or unverified generation.",
+  "measured_batches": [
+    {
+      "batch": "expanded",
+      "unique_identities": 11995,
+      "l1_alive": 1303,
+      "l2_passed": 15,
+      "l2_failed": 1288,
+      "l2_inconclusive": 0,
+      "l3_strict_verified": 0,
+      "l3_strict_sea": 0,
+      "reachable_only": 0,
+      "reachable_only_sea": 0
+    },
+    {
+      "batch": "research2",
+      "unique_identities": 4655,
+      "l1_alive": 756,
+      "l2_passed": 3,
+      "l2_failed": 753,
+      "l2_inconclusive": 0,
+      "l3_strict_verified": 0,
+      "l3_strict_sea": 0,
+      "reachable_only": 0,
+      "reachable_only_sea": 0
+    },
+    {
+      "batch": "research3",
+      "unique_identities": 1101,
+      "l1_alive": 193,
+      "l2_passed": 0,
+      "l2_failed": 0,
+      "l2_inconclusive": 193,
+      "l3_strict_verified": 0,
+      "l3_strict_sea": 0,
+      "reachable_only": 0,
+      "reachable_only_sea": 0
+    },
+    {
+      "batch": "research4",
+      "unique_identities": 97,
+      "l1_alive": 0,
+      "l1_dead": 97,
+      "l2_tested": 0,
+      "l2_passed": 0,
+      "l3_strict_verified": 0,
+      "l3_strict_sea": 0,
+      "reachable_only": 0,
+      "reachable_only_sea": 0
+    }
+  ],
+  "combined_measured": {
+    "unique_identities": 17848,
+    "l1_alive": 2252,
+    "l2_passed": 18,
+    "l2_failed": 2041,
+    "l2_inconclusive": 193,
+    "l3_strict_verified": 0,
+    "l3_strict_sea": 0,
+    "reachable_only": 0,
+    "reachable_only_sea": 0
+  },
+  "source_list_change": {
+    "file": "refresh-nodes.ps1",
+    "action": "remove nine exact-subset Au1rxx country shards; retain aggregate master",
+    "source_count_before": 37,
+    "source_count_after": 28,
+    "removed_sources": [
+      "Au1rxx/free-vpn-subscriptions@main/output/by-country/v2ray-base64-SG.txt",
+      "Au1rxx/free-vpn-subscriptions@main/output/by-country/v2ray-base64-TH.txt",
+      "Au1rxx/free-vpn-subscriptions@main/output/by-country/v2ray-base64-VN.txt",
+      "Au1rxx/free-vpn-subscriptions@main/output/by-country/v2ray-base64-HK.txt",
+      "Au1rxx/free-vpn-subscriptions@main/output/by-country/v2ray-base64-TW.txt",
+      "Au1rxx/free-vpn-subscriptions@main/output/by-country/v2ray-base64-JP.txt",
+      "Au1rxx/free-vpn-subscriptions@main/output/by-country/v2ray-base64-US.txt",
+      "Au1rxx/free-vpn-subscriptions@main/output/by-country/v2ray-base64-DE.txt",
+      "Au1rxx/free-vpn-subscriptions@main/output/by-country/v2ray-base64-CA.txt"
+    ],
+    "proof": "All nine country-shard canonical identity sets were exact subsets of the retained Au1rxx master set in the measured snapshot.",
+    "regression_test": "tests.test_refresh_pipeline.RefreshPipelineTests.test_country_shards_do_not_duplicate_aggregate_source"
+  },
+  "new_source_additions": [],
+  "new_source_additions_reason": "No tested new source produced a strict-L3 or complete reachable admission; candidate volume and source labels were not treated as quality evidence.",
+  "verification": {
+    "python_full_suite": {
+      "tests": 497,
+      "failures": 0,
+      "duration_seconds": 1179.677,
+      "exit_code": 0
+    },
+    "source_regression_red_green": {
+      "test": "tests.test_refresh_pipeline.RefreshPipelineTests.test_country_shards_do_not_duplicate_aggregate_source",
+      "red_before_source_cleanup": true,
+      "green_after_source_cleanup": true
+    },
+    "fractional_median_mutation_proof": {
+      "test": "tests.test_release_coordinator.ReleaseCoordinatorTests.test_freeze_cli_accepts_fractional_reachable_median",
+      "mutated_validator_failed": true,
+      "restored_validator_passed": true
+    },
+    "final_dry_run": {
+      "run_id": "dry-source-optimization-20261128-v2",
+      "exit_code": 0,
+      "status": "dry_run_debug",
+      "stage": "complete",
+      "sources_total": 28,
+      "sources_fetched": 28,
+      "sources_failed": 0,
+      "converted_candidates": 11677,
+      "conversion_rejections": 0,
+      "production_written": false,
+      "remote_publication": "not_attempted",
+      "note": "Fetch/merge/convert only; probe, L2, selection, sync, and publication were skipped."
+    }
+  },
+  "code_fixes": {
+    "debug_dry_run_status": {
+      "file": "refresh-nodes.ps1",
+      "change": "Set successful fetch/merge/convert-only DryRun status to dry_run_debug.",
+      "regression_test": "tests.test_refresh_pipeline.RefreshPipelineTests.test_dry_run_never_reuses_old_l2"
+    },
+    "fractional_reachable_median": {
+      "file": "release_coordinator.py",
+      "change": "Validate reachable median_ms as a finite nonnegative number while keeping max_ms integer-validated.",
+      "mutation_test": "tests.test_release_coordinator.ReleaseCoordinatorTests.test_freeze_cli_accepts_fractional_reachable_median"
+    }
+  },
+  "remote_baseline_preserved": {
+    "branch": "main",
+    "commit": "8ab364db2db4605f694bf8707685f3276274ba56",
+    "run_id": "retest-current-reachable",
+    "release_status": "candidate",
+    "generated_at": "2026-11-28T01:52:30Z",
+    "expires_at": "2026-11-29T13:52:30Z",
+    "fast_count": 0,
+    "reachable_count": 14,
+    "sea_reachable_count": 0,
+    "policy_version": "quality-v1"
+  },
+  "strict_sea_and_reachable_mixing": false,
+  "quality_policy_and_admission_thresholds_changed": false,
+  "quality_gates_weakened": false,
+  "pipeline_source_publication": "not_included; the source workspace is not a Git repository and this target repository contains production subscription artifacts only"
+}
